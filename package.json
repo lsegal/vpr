@@ -23,8 +23,7 @@
     "debug": "^4.4.3",
     "execa": "^9.6.1",
     "inquirer": "^13.4.1",
-    "ora": "^9.3.0",
-    "recursive-copy": "^2.0.14"
+    "ora": "^9.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.12",
@@ -43,7 +42,7 @@
     "esbuild": "0.25.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.17.0"
   },
   "packageManager": "pnpm@10.17.1",
   "scripts": {
