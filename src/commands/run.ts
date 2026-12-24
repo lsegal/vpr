@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { cwd } from "node:process";
 import { inspect } from "node:util";
-import { default as recursiveCopy } from "recursive-copy";
+import { copyContents } from "~/util/copy.js";
 import {
   repositoryDirectory,
   trackedFiles,
@@ -17,12 +17,6 @@ import {
 } from "~/util/git.js";
 import { Logger } from "~/util/log.js";
 import { spinner } from "~/util/ui.js";
-
-const copy = recursiveCopy as unknown as (
-  src: string,
-  dest: string,
-  options?: any,
-) => Promise<void>;
 
 const exampleHelp = `Examples:
   Prepare a release (first stage)
@@ -250,11 +244,7 @@ class RunCommand {
     const src = join(sourceDir, ...(relative ? [relative] : []));
     const dest = join(this.stageDir, ...(relative ? [relative] : []));
     log.debug(`Staging contents: ${src} -> ${dest}`);
-    await copy(src, dest, {
-      overwrite: true,
-      dot: true,
-      junk: false,
-    });
+    await copyContents(src, dest);
   }
 
   private get artifactIgnorePatterns() {
