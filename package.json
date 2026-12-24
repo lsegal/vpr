@@ -17,7 +17,7 @@
     "src"
   ],
   "dependencies": {
-    "adm-zip": "^0.5.17",
+    "adm-zip": "^0.6.1",
     "cli-color": "^2.0.4",
     "commander": "^14.0.3",
     "debug": "^4.4.3",
